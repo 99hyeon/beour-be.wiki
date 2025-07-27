@@ -71,6 +71,7 @@
 | 공간 기능   | 공간 등록, 공간 검색 (필터, 키워드, 거리), 예약 가능 시간 조회             |
 | 예약 기능   | 예약 신청/조회/수락/거절, 게스트/호스트 예약 내역                         |
 | 리뷰 기능   | 리뷰 등록, 수정, 삭제, 리뷰 가능 여부 확인                                |
+| 댓글 기능   | 리뷰 댓글 등록, 수정, 삭제, 리뷰 댓글 가능 여부 확인                                |
 | 좋아요 기능 | 공간 찜하기 등록/해제                                                     |
 | CORS 처리   | 쿠키 + SameSite=None, 프론트 도메인 설정, HTTPS 적용                      |
 | 기타        | Swagger 문서, 에러 메시지 포맷 통일 등                                    |
@@ -78,30 +79,25 @@
 <br>
 
 ## 🔐 JWT 인증 흐름
-
-로그인 시 AccessToken (헤더), RefreshToken (쿠키) 발급
-
-AccessToken 만료 시 /api/token/reissue 로 재발급 요청
-
-RefreshToken 은 DB에 저장되며 쿠키에 HttpOnly, Secure, SameSite=None 설정
-
-인증이 필요 없는 API 요청은 필터에서 통과 (예외 미발생)
-
-인증 필터와 로그인 필터가 분리되어 있음
+- 로그인 시 **AccessToken (헤더)**, **RefreshToken (쿠키)** 발급  
+- AccessToken 만료 시 `/api/token/reissue` 로 재발급 요청  
+- RefreshToken 은 DB에 저장되고, 쿠키에 다음과 같이 설정됨:
+  - `HttpOnly`, `Secure`, `SameSite=None`
+- 인증이 필요 없는 API 요청은 JWT 필터에서 예외 없이 통과  
+- 인증 필터와 로그인 필터는 **분리되어 구성**
 <br>
 <br>
 
 ## ❗ 에러 처리 정책
-전역 예외 처리기 (@ControllerAdvice) 활용
+- `@ControllerAdvice` 를 이용한 전역 예외 처리 적용  
+- 커스텀 예외 및 에러 코드 Enum 사용 (예: `UserErrorCode`, `AuthErrorCode`)  
+- 일관된 JSON 에러 응답 포맷:
 
-커스텀 예외 및 에러 코드 Enum (e.g. UserErrorCode, AuthErrorCode)
-
-일관된 응답 포맷:
 ```json
 {
-  "status": 400,
-  "errorCode": "USER_NOT_FOUND",
-  "message": "존재하지 않는 사용자입니다."
+    "status": 400,
+    "errorCode": "USER_NOT_FOUND",
+    "message": "존재하지 않는 사용자입니다."
 }
 
 ```
@@ -112,6 +108,9 @@ RefreshToken 은 DB에 저장되며 쿠키에 HttpOnly, Secure, SameSite=None �
 
 
 ## 🚀 배포 전략(추가 예정)
+> AWS EC2 + Nginx 기반 배포
+> GitHub Actions 또는 CodeDeploy를 통한 CI/CD 구성 예정
+> HTTPS 인증서, 환경 분리, 도커 컨테이너 구성 방식 등 추가 정리 필요
 
 
 ## 📄 기타 문서 (추가 예정)

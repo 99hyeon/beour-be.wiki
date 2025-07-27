@@ -126,7 +126,7 @@
 <br>
 
 ## 📂 브랜치 전략
-- [브랜치 전략](url 추가)
+- [브랜치 전략](https://github.com/99hyeon/beour-be/wiki/Branch-strategy)
 <br>
 <br>
 

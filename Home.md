@@ -4,7 +4,7 @@
 <br>
 
 ## 목차
-1. 기술 스택
+1. [기술 스택](https://github.com/99hyeon/beour-be/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
 2. 폴더 구조
 3. 기능 명세
 4. API 명세

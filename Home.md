@@ -83,7 +83,7 @@
 <br>
 
 ## 🛢 ERD
-- [BE:OUR의 ERD](url 추가)
+- [BE:OUR의 ERD](https://github.com/99hyeon/beour-be/wiki/ERD)
 <br>
 <br>
 

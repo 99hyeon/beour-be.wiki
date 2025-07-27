@@ -1,6 +1,7 @@
 ## ERD
 
-erd 사진 첨부
+<img width="502" height="339" alt="erd" src="https://github.com/user-attachments/assets/c6b2b9c3-b75c-4583-9e68-a3e3e805329f" />
+
 
 ```text
 [User] (사용자)

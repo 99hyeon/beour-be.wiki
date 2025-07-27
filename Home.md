@@ -8,7 +8,7 @@
 1. [🛠 기술 스택](#-기술-스택)
 2. [📂 폴더 구조](#-폴더-구조)
 3. [📘 기능 명세](#-기능-명세)
-4. [🛢 ERD](#-ERD)
+4. [🛢 ERD](#-erd)
 5. [🔐 JWT 인증 흐름](#-jwt-인증-흐름)
 6. [❗ 에러 처리 정책](#-에러-처리-정책)
 7. [📘 API 명세](#-api-명세추가-예정)
@@ -114,14 +114,15 @@
 <br>
 
 ## 📘 API 명세(추가 예정)
-> swagger 주소 추가
+- Swagger 주소: (추가 예정)
+- 인증, 예약, 리뷰 관련 전체 API 문서화 예정
 <br>
 <br>
 
 ## 🚀 배포 전략(추가 예정)
-> AWS EC2 + Nginx 기반 배포
-> GitHub Actions 또는 CodeDeploy를 통한 CI/CD 구성 예정
-> HTTPS 인증서, 환경 분리, 도커 컨테이너 구성 방식 등 추가 정리 필요
+- AWS EC2 + Nginx 기반 배포
+- GitHub Actions를 통한 CI/CD 구성 예정
+- HTTPS 인증서, 환경 분리, Docker 기반 인프라 정리 예정
 <br>
 <br>
 
@@ -136,9 +137,10 @@
 <br>
 
 ## 🛠️ 코드 컨벤션
-- Google style java convention 적용
+- 기본적으로 [Google Java Style Guide](https://google.github.io/styleguide/javastyle.html)를 따릅니다.
+- 단, 탭 사이즈는 2에서 **4**로 변경하여 사용합니다.
 <br>
 <br>
 
 ## 📄 기타 문서 (추가 예정)
-- 트러블슈팅(쿠키 설정 등)
+- CORS, 쿠키 설정 등 트러블슈팅 문서 추가 예정

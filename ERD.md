@@ -8,13 +8,19 @@ erd 사진 첨부
 - name
 - nickname: unique
 - email
-- loginId: unique
+- login_id: unique
 - password
 - phone
 - role(GUEST / HOST / ADMIN)
 - created_at
 - updated_at
 - deleted_at
+
+[RefreshToken] 
+- id (PK)
+- login_id
+- refresh
+- expiration
 
 [Space]
 - id (PK)
@@ -38,6 +44,9 @@ erd 사진 첨부
 - id (PK)
 - user_id (FK → User) 
 - space_id (FK → Space) → user_id, space_id 조합 unique 제약
+- created_at
+- updated_at
+- deleted_at
 
 [Description]
 - id (PK)
@@ -48,7 +57,6 @@ erd 사진 첨부
 - notice
 - location_description
 - refund_policy
-- website_url
 
 [Tag]
 - id (PK)
@@ -72,9 +80,11 @@ erd 사진 첨부
 [Reservation]
 - id (PK)
 - space_id (FK → Space)
-- user_id (FK → User)
+- guest_id (FK → User)
 - host_id (FK → User)
 - status (PENDING / ACCEPTED / REJECTED / COMPLETED)
+- usage_purpose (GRUOP_MEETING, COOKING_PRACTICE, BARISTA_TRAINING, FLEA_MARKET, FILMING, OTHER)
+- request_message
 - date
 - start_time
 - end_time
@@ -88,7 +98,7 @@ erd 사진 첨부
 - id (PK)
 - reservation_id (FK → Reservation)
 - space_id (FK → Space)
-- user_id (FK → User)
+- guest_id (FK → User)
 - rating (1~5)
 - content
 - created_at
@@ -99,12 +109,11 @@ erd 사진 첨부
 - id (PK)
 - review_id (FK)
 - image_url
-- deleted_at
 
 [ReviewComment]
 - id (PK)
 - review_id (FK → Review)
-- host_id (FK → User)
+- user_id (FK → User)
 - content
 - created_at
 - updated_at
